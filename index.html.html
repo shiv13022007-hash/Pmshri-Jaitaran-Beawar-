@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>पीएमश्री राजकीय उच्च माध्यमिक विद्यालय जैतारण (ब्यावर)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Devanagari -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Devanagari"', 'sans-serif'],
+                    },
+                    colors: {
+                        royal: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            600: '#1d4ed8',
+                            700: '#1e40af',
+                            800: '#1e3a8a',
+                            900: '#172554',
+                        },
+                        saffron: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth custom animations & scrollbar */
+        body {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            background-color: #f8fafc;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .modal-enter {
+            animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        /* Hide scrollbar for horizontal pill filters */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Safe bottom padding on mobile for bottom nav */
+        @media (max-width: 768px) {
+            body {
+                padding-bottom: 72px;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-saffron-100 selection:text-saffron-700">
+
+    <!-- Top Tricolor Accent Bar -->
+    <div class="h-1.5 w-full bg-gradient-to-r from-saffron-500 via-white to-green-600 sticky top-0 z-50"></div>
+
+    <!-- Header & Desktop Navigation -->
+    <header class="bg-royal-900 text-white shadow-lg sticky top-1.5 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Brand / Emblem -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('home')">
+                    <div class="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-gradient-to-br from-saffron-500 to-saffron-600 flex items-center justify-center shadow-md border border-white/20 shrink-0">
+                        <i class="fa-solid fa-graduation-cap text-white text-xl md:text-2xl"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <h1 class="font-bold text-sm sm:text-base md:text-xl tracking-wide text-white line-clamp-1">
+                            पीएमश्री रा.उ.मा.वि. जैतारण (ब्यावर)
+                        </h1>
+                        <p class="text-[11px] sm:text-xs text-saffron-100 font-medium tracking-wide">
+                            शिक्षा, विज्ञान एवं नवाचार का केंद्र
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-2">
+                    <button onclick="switchTab('home')" data-tab="home" class="nav-btn px-3 lg:px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 bg-white/15 text-white">
+                        होम
+                    </button>
+                    <button onclick="switchTab('labs')" data-tab="labs" class="nav-btn px-3 lg:px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-royal-100 hover:bg-white/10 hover:text-white">
+                        प्रयोगशालाएं
+                    </button>
+                    <button onclick="switchTab('clubs')" data-tab="clubs" class="nav-btn px-3 lg:px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-royal-100 hover:bg-white/10 hover:text-white">
+                        क्लब व गतिविधियां
+                    </button>
+                    <button onclick="switchTab('notices')" data-tab="notices" class="nav-btn px-3 lg:px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-royal-100 hover:bg-white/10 hover:text-white">
+                        सूचना पट्ट
+                    </button>
+                    <button onclick="switchTab('gallery')" data-tab="gallery" class="nav-btn px-3 lg:px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-royal-100 hover:bg-white/10 hover:text-white">
+                        गैलरी
+                    </button>
+                    <button onclick="switchTab('quiz')" data-tab="quiz" class="nav-btn px-3 lg:px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-royal-100 hover:bg-white/10 hover:text-white">
+                        क्विज़ ज़ोन
+                    </button>
+                    <button onclick="switchTab('contact')" data-tab="contact" class="nav-btn px-3 lg:px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-royal-100 hover:bg-white/10 hover:text-white">
+                        संपर्क
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ================= TAB 1: HOME (होम) ================= -->
+        <section id="tab-home" class="tab-content fade-in space-y-8">
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-royal-800 via-royal-700 to-royal-900 text-white shadow-xl">
+                <!-- Decorative Background Elements -->
+                <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-saffron-500/20 blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-blue-400/20 blur-3xl pointer-events-none"></div>
+                
+                <div class="relative z-10 p-6 sm:p-10 md:p-12 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-8 space-y-5">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-saffron-500/20 border border-saffron-400/40 text-saffron-100 text-xs sm:text-sm font-semibold">
+                            <i class="fa-solid fa-award text-saffron-400"></i> PM SHRI उत्कृष्ट विद्यालय योजना
+                        </span>
+                        <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">
+                            पीएमश्री राजकीय उच्च माध्यमिक विद्यालय, <span class="text-saffron-400">जैतारण</span>
+                        </h2>
+                        <p class="text-royal-100 text-sm sm:text-base md:text-lg max-w-2xl leading-relaxed">
+                            जिला ब्यावर (राजस्थान) का अग्रणी शिक्षण संस्थान, जहाँ आधुनिक विज्ञान प्रयोगशालाओं, रोबोटिक्स, कृषि विज्ञान और संस्कारयुक्त शिक्षा के माध्यम से विद्यार्थियों के उज्ज्वल भविष्य का निर्माण किया जाता है।
+                        </p>
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <button onclick="switchTab('labs')" class="px-6 py-3 rounded-xl bg-saffron-500 hover:bg-saffron-600 text-white font-bold text-sm sm:text-base shadow-lg shadow-saffron-600/30 transition transform active:scale-95 flex items-center gap-2">
+                                <i class="fa-solid fa-flask"></i> प्रयोगशालाएं देखें
+                            </button>
+                            <button onclick="switchTab('quiz')" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm sm:text-base backdrop-blur-sm transition transform active:scale-95 flex items-center gap-2">
+                                <i class="fa-solid fa-brain"></i> ओलम्पियाड क्विज़
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hidden lg:flex lg:col-span-4 justify-center">
+                        <div class="w-56 h-56 rounded-full bg-white/10 border-4 border-white/20 flex flex-col items-center justify-center p-6 text-center backdrop-blur-sm shadow-2xl">
+                            <i class="fa-solid fa-atom text-6xl text-saffron-400 mb-3 animate-spin" style="animation-duration: 18s;"></i>
+                            <span class="font-bold text-lg">विज्ञान एवं नवाचार</span>
+                            <span class="text-xs text-royal-100 mt-1">सत्र 2026-27</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Highlight Stats -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 hover:shadow-md transition cursor-pointer" onclick="switchTab('labs')">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-royal-700 flex items-center justify-center text-xl mb-3">
+                        <i class="fa-solid fa-microscope"></i>
+                    </div>
+                    <div class="text-2xl font-extrabold text-royal-900">5+</div>
+                    <div class="text-sm font-medium text-slate-600">आधुनिक प्रयोगशालाएं</div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 hover:shadow-md transition cursor-pointer" onclick="switchTab('labs')">
+                    <div class="w-12 h-12 rounded-xl bg-green-50 text-green-600 flex items-center justify-center text-xl mb-3">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <div class="text-2xl font-extrabold text-royal-900">विज्ञान व कृषि</div>
+                    <div class="text-sm font-medium text-slate-600">समृद्ध संकाय</div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 hover:shadow-md transition cursor-pointer" onclick="switchTab('clubs')">
+                    <div class="w-12 h-12 rounded-xl bg-saffron-50 text-saffron-600 flex items-center justify-center text-xl mb-3">
+                        <i class="fa-solid fa-users-gear"></i>
+                    </div>
+                    <div class="text-2xl font-extrabold text-royal-900">4+</div>
+                    <div class="text-sm font-medium text-slate-600">सक्रिय छात्र क्लब</div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 hover:shadow-md transition cursor-pointer" onclick="switchTab('quiz')">
+                    <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl mb-3">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div class="text-2xl font-extrabold text-royal-900">ओलम्पियाड</div>
+                    <div class="text-sm font-medium text-slate-600">नियमित तैयारी एवं क्विज़</div>
+                </div>
+            </div>
+
+            <!-- About School Section -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-100">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-1.5 h-8 bg-saffron-500 rounded-full"></div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-royal-900">हमारे विद्यालय के बारे में</h3>
+                </div>
+                <p class="text-slate-600 leading-relaxed text-sm sm:text-base mb-4">
+                    पीएमश्री राजकीय उच्च माध्यमिक विद्यालय, जैतारण (जिला - ब्यावर, राजस्थान) गुणवत्तापूर्ण सरकारी शिक्षा का एक आदर्श प्रतीक है। राष्ट्रीय शिक्षा नीति (NEP 2020) के अनुरूप विद्यालय में अनुभवात्मक शिक्षा (Experiential Learning), डिजिटल कक्षाएं, रोबोटिक्स प्रशिक्षण एवं खेलकूद सुविधाओं का निरंतर विकास किया जा रहा है।
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                    <div class="flex items-start gap-3 p-4 rounded-xl bg-slate-50">
+                        <i class="fa-solid fa-circle-check text-green-600 text-lg mt-0.5"></i>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm">प्रायोगिक शिक्षा पर जोर</h4>
+                            <p class="text-xs text-slate-500 mt-1">रसायन, भौतिक, जीव, कृषि और रोबोटिक्स लैब में नियमित प्रैक्टिकल।</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3 p-4 rounded-xl bg-slate-50">
+                        <i class="fa-solid fa-laptop-code text-royal-600 text-lg mt-0.5"></i>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm">स्मार्ट एवं डिजिटल क्लासरूम</h4>
+                            <p class="text-xs text-slate-500 mt-1">इंटरएक्टिव पैनल एवं ई-कंटेंट द्वारा रोचक अध्यापन।</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3 p-4 rounded-xl bg-slate-50">
+                        <i class="fa-solid fa-medal text-saffron-500 text-lg mt-0.5"></i>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm">सर्वांगीण विकास</h4>
+                            <p class="text-xs text-slate-500 mt-1">विज्ञान मेला, सेमिनार, क्विज़ एवं ओलम्पियाड में उत्कृष्ट प्रदर्शन।</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 2: LABS (प्रयोगशालाएं एवं संकाय) ================= -->
+        <section id="tab-labs" class="tab-content hidden fade-in space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-royal-900">प्रयोगशालाएं एवं संकाय</h2>
+                    <p class="text-slate-600 text-sm mt-1">आधुनिक उपकरणों से सुसज्जित हमारी 5 प्रमुख प्रयोगशालाएं</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="labs-container">
+                <!-- Dynamically populated by JS -->
+            </div>
+        </section>
+
+        <!-- ================= TAB 3: CLUBS (क्लब एवं सह-शैक्षिक गतिविधियां) ================= -->
+        <section id="tab-clubs" class="tab-content hidden fade-in space-y-6">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-royal-900">क्लब एवं सह-शैक्षिक गतिविधियां</h2>
+                <p class="text-slate-600 text-sm mt-1">रचनात्मकता, वैज्ञानिक दृष्टिकोण और नेतृत्व क्षमता का विकास</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Science Club -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-blue-100 text-royal-700 flex items-center justify-center text-2xl">
+                                <i class="fa-solid fa-flask-vial"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-royal-700">सक्रिय क्लब</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">विज्ञान क्लब (Science Club)</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            विद्यार्थियों में वैज्ञानिक सोच, जिज्ञासा और नवाचार को बढ़ावा देने हेतु साप्ताहिक प्रयोग प्रदर्शन, पोस्टर निर्माण एवं जागरूकता कार्यक्रम आयोजित किए जाते हैं।
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100">
+                        <span class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">वर्किंग मॉडल</span>
+                        <span class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">पर्यावरण संरक्षण</span>
+                    </div>
+                </div>
+
+                <!-- Maths Science Circle -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-2xl">
+                                <i class="fa-solid fa-square-root-variable"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">सक्रिय सर्किल</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">गणित विज्ञान सर्किल</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            तार्किक क्षमता, वैदिक गणित, पहेलियों और जटिल वैज्ञानिक गणनाओं को सरल एवं रोचक तरीके से सीखने का मंच।
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100">
+                        <span class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">वैदिक गणित</span>
+                        <span class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">गणितीय मॉडल</span>
+                    </div>
+                </div>
+
+                <!-- Cyber Club -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700">डिजिटल पहल</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">साइबर क्लब (Cyber Club)</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            डिजिटल साक्षरता, साइबर सुरक्षा, सुरक्षित इंटरनेट उपयोग एवं कोडिंग की बुनियादी समझ विकसित करने के लिए विशेष कार्यशालाएं।
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100">
+                        <span class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">साइबर सुरक्षा</span>
+                        <span class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">कोडिंग वर्कशॉप</span>
+                    </div>
+                </div>
+
+                <!-- Science Fair & Olympiad -->
+                <div class="bg-gradient-to-br from-saffron-50 to-orange-100 rounded-3xl p-6 shadow-sm border border-saffron-200 hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-saffron-500 text-white flex items-center justify-center text-2xl shadow-md">
+                                <i class="fa-solid fa-trophy"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-white text-saffron-700 shadow-sm">वार्षिक महाआयोजन</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-royal-900 mb-2">विज्ञान मेला एवं ओलम्पियाड</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed mb-4">
+                            विद्यालय, ब्लॉक एवं जिला स्तर पर आयोजित होने वाली विभिन्न प्रतियोगिताओं के लिए छात्रों को विशेष मार्गदर्शन दिया जाता है।
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-3 border-t border-saffron-200/70">
+                        <span class="text-xs px-2.5 py-1 rounded-lg bg-white text-saffron-700 font-semibold shadow-sm">मॉडल प्रतियोगिता</span>
+                        <span class="text-xs px-2.5 py-1 rounded-lg bg-white text-saffron-700 font-semibold shadow-sm">चार्ट</span>
+                        <span class="text-xs px-2.5 py-1 rounded-lg bg-white text-saffron-700 font-semibold shadow-sm">क्विज़</span>
+                        <span class="text-xs px-2.5 py-1 rounded-lg bg-white text-saffron-700 font-semibold shadow-sm">सेमिनार</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 4: NOTICES (सूचना पट्ट) ================= -->
+        <section id="tab-notices" class="tab-content hidden fade-in space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-royal-900">डिजिटल सूचना पट्ट</h2>
+                    <p class="text-slate-600 text-sm mt-1">विद्यालय की नवीनतम घोषणाएं, परीक्षा कार्यक्रम एवं गतिविधियां</p>
+                </div>
+                <button onclick="openAddNoticeModal()" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-royal-700 hover:bg-royal-800 text-white font-semibold text-sm shadow-md transition active:scale-95">
+                    <i class="fa-solid fa-plus"></i> नई सूचना जोड़ें (डेमो)
+                </button>
+            </div>
+
+            <!-- Filter Pills -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="notice-filters">
+                <button onclick="filterNotices('सभी')" class="filter-pill px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition bg-royal-700 text-white shadow-sm">सभी</button>
+                <button onclick="filterNotices('परीक्षा')" class="filter-pill px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">परीक्षा</button>
+                <button onclick="filterNotices('प्रतियोगिता')" class="filter-pill px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">प्रतियोगिता</button>
+                <button onclick="filterNotices('सामान्य')" class="filter-pill px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">सामान्य</button>
+            </div>
+
+            <!-- Notices Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="notices-container">
+                <!-- Dynamically populated by JS -->
+            </div>
+        </section>
+
+        <!-- ================= TAB 4.5: GALLERY (कार्यक्रम फोटो गैलरी) ================= -->
+        <section id="tab-gallery" class="tab-content hidden fade-in space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-royal-900">कार्यक्रम फोटो गैलरी</h2>
+                    <p class="text-slate-600 text-sm mt-1">विद्यालय के यादगार आयोजन, विज्ञान मेला, खेलकूद एवं सांस्कृतिक कार्यक्रमों की झलकियां</p>
+                </div>
+                <button onclick="openUploadPhotoModal()" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-saffron-500 hover:bg-saffron-600 text-white font-bold text-sm shadow-md shadow-saffron-500/20 transition active:scale-95">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> + फोटो अपलोड करें
+                </button>
+            </div>
+
+            <!-- Gallery Category Filters -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="gallery-filters">
+                <button onclick="filterGallery('सभी')" class="gallery-pill px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition bg-royal-700 text-white shadow-sm">सभी</button>
+                <button onclick="filterGallery('विज्ञान मेला')" class="gallery-pill px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">विज्ञान मेला</button>
+                <button onclick="filterGallery('खेलकूद')" class="gallery-pill px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">खेलकूद</button>
+                <button onclick="filterGallery('सांस्कृतिक कार्यक्रम')" class="gallery-pill px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">सांस्कृतिक कार्यक्रम</button>
+                <button onclick="filterGallery('अन्य')" class="gallery-pill px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">अन्य</button>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-container">
+                <!-- Dynamically populated by JS -->
+            </div>
+        </section>
+
+        <!-- ================= TAB 5: QUIZ (ओलम्पियाड अभ्यास क्विज़) ================= -->
+        <section id="tab-quiz" class="tab-content hidden fade-in space-y-6">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-6">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-xs font-bold mb-2">
+                        <i class="fa-solid fa-bolt"></i> कक्षा 11–12 एवं ओलम्पियाड तैयारी
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-royal-900">विज्ञान एवं रसायन अभ्यास क्विज़</h2>
+                    <p class="text-slate-600 text-sm mt-1">अपनी तैयारी जांचें और तुरंत सही उत्तर व व्याख्या प्राप्त करें</p>
+                </div>
+
+                <!-- Quiz Card -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-100" id="quiz-card">
+                    <!-- Quiz Content Rendered by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 6: CONTACT (संपर्क) ================= -->
+        <section id="tab-contact" class="tab-content hidden fade-in space-y-6">
+            <div class="max-w-4xl mx-auto bg-white rounded-3xl overflow-hidden shadow-md border border-slate-100">
+                <div class="bg-gradient-to-r from-royal-800 to-royal-900 p-6 sm:p-8 text-white">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">संपर्क करें</h2>
+                    <p class="text-royal-100 text-sm">पीएमश्री राजकीय उच्च माध्यमिक विद्यालय, जैतारण (जिला - ब्यावर), राजस्थान</p>
+                </div>
+                <div class="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-5">
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-blue-50 text-royal-700 flex items-center justify-center shrink-0 text-lg">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-sm">विद्यालय का पता</h4>
+                                <p class="text-slate-600 text-sm mt-0.5">पीएमश्री रा.उ.मा.वि., जैतारण, तहसील - जैतारण, जिला - ब्यावर (राजस्थान) - 306302</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-green-50 text-green-600 flex items-center justify-center shrink-0 text-lg">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-sm">विद्यालय समय</h4>
+                                <p class="text-slate-600 text-sm mt-0.5">ग्रीष्मकालीन: प्रातः 7:30 से दोपहर 1:00 बजे तक<br>शीतकालीन: प्रातः 10:00 से सायं 4:00 बजे तक</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-saffron-50 text-saffron-600 flex items-center justify-center shrink-0 text-lg">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-sm">ईमेल एवं कार्यालय</h4>
+                                <p class="text-slate-600 text-sm mt-0.5">pmshrijaitaran@example.edu.in<br>कार्यालय संपर्क: 02939-XXXXXX (डेमो)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-2xl p-6 border border-slate-100 flex flex-col justify-center items-center text-center space-y-3">
+                        <div class="w-16 h-16 rounded-full bg-royal-100 text-royal-700 flex items-center justify-center text-3xl">
+                            <i class="fa-solid fa-school"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-royal-900">प्रधानाचार्य एवं संकाय सदस्य</h3>
+                        <p class="text-sm text-slate-600">
+                            "हमारा संकल्प प्रत्येक विद्यार्थी को गुणवत्तापूर्ण, वैज्ञानिक और संस्कारयुक्त शिक्षा प्रदान करना है।"
+                        </p>
+                        <div class="pt-2">
+                            <span class="inline-block px-4 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-sm">
+                                शिक्षा, विज्ञान एवं नवाचार का केंद्र
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer (Desktop / Bottom area) -->
+    <footer class="mt-10 border-t border-slate-200 bg-white">
+        <div class="max-w-7xl mx-auto px-4 py-6 text-center text-xs sm:text-sm text-slate-500">
+            <p class="font-semibold text-slate-700">© 2026 पीएमश्री राजकीय उच्च माध्यमिक विद्यालय जैतारण (ब्यावर), राजस्थान</p>
+            <p class="mt-1">शिक्षा, विज्ञान एवं नवाचार को समर्पित डिजिटल पोर्टल</p>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] z-50 px-1 py-1.5 flex items-center justify-around">
+        <button onclick="switchTab('home')" data-tab="home" class="mobile-nav-btn flex flex-col items-center justify-center px-2 py-1 rounded-xl text-royal-700">
+            <i class="fa-solid fa-house text-lg"></i>
+            <span class="text-[10px] font-bold mt-0.5">होम</span>
+        </button>
+        <button onclick="switchTab('labs')" data-tab="labs" class="mobile-nav-btn flex flex-col items-center justify-center px-2 py-1 rounded-xl text-slate-500">
+            <i class="fa-solid fa-flask text-lg"></i>
+            <span class="text-[10px] font-semibold mt-0.5">लैब</span>
+        </button>
+        <button onclick="switchTab('clubs')" data-tab="clubs" class="mobile-nav-btn flex flex-col items-center justify-center px-2 py-1 rounded-xl text-slate-500">
+            <i class="fa-solid fa-users text-lg"></i>
+            <span class="text-[10px] font-semibold mt-0.5">क्लब</span>
+        </button>
+        <button onclick="switchTab('notices')" data-tab="notices" class="mobile-nav-btn flex flex-col items-center justify-center px-2 py-1 rounded-xl text-slate-500">
+            <i class="fa-solid fa-bullhorn text-lg"></i>
+            <span class="text-[10px] font-semibold mt-0.5">सूचना</span>
+        </button>
+        <button onclick="switchTab('gallery')" data-tab="gallery" class="mobile-nav-btn flex flex-col items-center justify-center px-2 py-1 rounded-xl text-slate-500">
+            <i class="fa-solid fa-images text-lg"></i>
+            <span class="text-[10px] font-semibold mt-0.5">गैलरी</span>
+        </button>
+        <button onclick="switchTab('quiz')" data-tab="quiz" class="mobile-nav-btn flex flex-col items-center justify-center px-2 py-1 rounded-xl text-slate-500">
+            <i class="fa-solid fa-brain text-lg"></i>
+            <span class="text-[10px] font-semibold mt-0.5">क्विज़</span>
+        </button>
+    </nav>
+
+    <!-- ================= MODAL: LAB DETAILS & SAFETY RULES ================= -->
+    <div id="lab-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl modal-enter">
+            <div class="p-5 sm:p-6 bg-royal-800 text-white flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div id="modal-lab-icon" class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center text-xl"></div>
+                    <h3 id="modal-lab-title" class="text-lg sm:text-xl font-bold"></h3>
+                </div>
+                <button onclick="closeModal('lab-modal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-5 sm:p-6 space-y-4 max-h-[75vh] overflow-y-auto">
+                <div>
+                    <h4 class="font-bold text-slate-800 text-sm mb-1.5 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-info text-royal-600"></i> प्रयोगशाला विवरण
+                    </h4>
+                    <p id="modal-lab-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+                </div>
+                <div class="bg-saffron-50 border border-saffron-200 rounded-2xl p-4">
+                    <h4 class="font-bold text-saffron-800 text-sm mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-triangle-exclamation text-saffron-600"></i> प्रयोगशाला सुरक्षा नियम
+                    </h4>
+                    <ul id="modal-lab-rules" class="space-y-1.5 text-sm text-slate-700 list-disc list-inside"></ul>
+                </div>
+                <div class="pt-2 flex justify-end">
+                    <button onclick="closeModal('lab-modal')" class="px-5 py-2 rounded-xl bg-royal-700 hover:bg-royal-800 text-white text-sm font-semibold transition">
+                        ठीक है, समझ गया
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: ADD NOTICE (DEMO) ================= -->
+    <div id="add-notice-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl modal-enter">
+            <div class="p-5 bg-royal-800 text-white flex items-center justify-between">
+                <h3 class="text-lg font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-bullhorn text-saffron-400"></i> नई सूचना जोड़ें (डेमो)
+                </h3>
+                <button onclick="closeModal('add-notice-modal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="submitNewNotice(event)" class="p-5 space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">सूचना का शीर्षक</label>
+                    <input type="text" id="new-notice-title" required placeholder="जैसे: विज्ञान मेला पंजीकरण अंतिम तिथि" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-royal-500 focus:border-royal-500 outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">श्रेणी चुनें</label>
+                    <select id="new-notice-category" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-royal-500 focus:border-royal-500 outline-none text-sm bg-white">
+                        <option value="सामान्य">सामान्य</option>
+                        <option value="परीक्षा">परीक्षा</option>
+                        <option value="प्रतियोगिता">प्रतियोगिता</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">विवरण</label>
+                    <textarea id="new-notice-body" rows="3" required placeholder="सूचना का पूरा विवरण यहाँ लिखें..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-royal-500 focus:border-royal-500 outline-none text-sm"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('add-notice-modal')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">रद्द करें</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-saffron-500 hover:bg-saffron-600 text-white text-sm font-bold transition shadow-md">प्रकाशित करें</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: VIEW FULL NOTICE ================= -->
+    <div id="view-notice-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl modal-enter">
+            <div class="p-5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                <span id="view-notice-badge" class="px-3 py-1 rounded-full text-xs font-bold"></span>
+                <button onclick="closeModal('view-notice-modal')" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-3">
+                <div id="view-notice-date" class="text-xs text-slate-500 font-medium"></div>
+                <h3 id="view-notice-title" class="text-xl font-bold text-royal-900"></h3>
+                <p id="view-notice-body" class="text-sm text-slate-700 leading-relaxed pt-2 border-t border-slate-100"></p>
+                <div class="pt-4 flex justify-end">
+                    <button onclick="closeModal('view-notice-modal')" class="px-5 py-2 rounded-xl bg-royal-700 hover:bg-royal-800 text-white text-sm font-semibold transition">बंद करें</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: UPLOAD PHOTO ================= -->
+    <div id="upload-photo-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl modal-enter">
+            <div class="p-5 bg-royal-800 text-white flex items-center justify-between">
+                <h3 class="text-lg font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-camera text-saffron-400"></i> कार्यक्रम की फोटो अपलोड करें
+                </h3>
+                <button onclick="closeModal('upload-photo-modal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="submitNewPhoto(event)" class="p-5 space-y-4 max-h-[80vh] overflow-y-auto">
+                <!-- File Input & Live Preview -->
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">फोटो चुनें *</label>
+                    <label class="flex flex-col items-center justify-center w-full h-36 border-2 border-dashed border-slate-300 rounded-2xl cursor-pointer bg-slate-50 hover:bg-royal-50 hover:border-royal-400 transition overflow-hidden relative">
+                        <div id="upload-placeholder" class="flex flex-col items-center justify-center pt-5 pb-6 text-center px-3">
+                            <i class="fa-solid fa-cloud-arrow-up text-3xl text-royal-600 mb-2"></i>
+                            <p class="text-xs font-semibold text-slate-600">गैलरी से फोटो चुनने के लिए यहाँ क्लिक करें</p>
+                            <p class="text-[11px] text-slate-400 mt-0.5">JPG, PNG, WEBP समर्थित</p>
+                        </div>
+                        <img id="upload-preview-img" src="" alt="Preview" class="hidden w-full h-full object-cover absolute inset-0">
+                        <input type="file" id="new-photo-file" accept="image/*" required onchange="previewSelectedPhoto(event)" class="hidden">
+                    </label>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">कार्यक्रम का नाम (शीर्षक) *</label>
+                    <input type="text" id="new-photo-title" required placeholder="जैसे: वार्षिक विज्ञान प्रदर्शनी 2026" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-royal-500 focus:border-royal-500 outline-none text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">श्रेणी चुनें</label>
+                        <select id="new-photo-category" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-royal-500 focus:border-royal-500 outline-none text-sm bg-white">
+                            <option value="विज्ञान मेला">विज्ञान मेला</option>
+                            <option value="खेलकूद">खेलकूद</option>
+                            <option value="सांस्कृतिक कार्यक्रम">सांस्कृतिक कार्यक्रम</option>
+                            <option value="अन्य">अन्य</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">दिनांक</label>
+                        <input type="date" id="new-photo-date" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-royal-500 focus:border-royal-500 outline-none text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">संक्षिप्त विवरण / कैप्शन</label>
+                    <textarea id="new-photo-caption" rows="2" placeholder="कार्यक्रम के बारे में कुछ लिखें..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-royal-500 focus:border-royal-500 outline-none text-sm"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('upload-photo-modal')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">रद्द करें</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-saffron-500 hover:bg-saffron-600 text-white text-sm font-bold transition shadow-md flex items-center gap-1.5">
+                        <i class="fa-solid fa-check"></i> सेव करें
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: LIGHTBOX VIEW PHOTO ================= -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md">
+        <div class="relative max-w-4xl w-full bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-white/10 modal-enter">
+            <button onclick="closeModal('lightbox-modal')" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="bg-black flex items-center justify-center max-h-[65vh] overflow-hidden">
+                <img id="lightbox-img" src="" alt="" class="max-h-[65vh] w-auto object-contain">
+            </div>
+            <div class="p-5 sm:p-6 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2 mb-1.5">
+                        <span id="lightbox-category" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-saffron-500 text-white"></span>
+                        <span id="lightbox-date" class="text-xs text-slate-300"></span>
+                    </div>
+                    <h3 id="lightbox-title" class="text-lg sm:text-xl font-bold"></h3>
+                    <p id="lightbox-caption" class="text-sm text-slate-300 mt-1"></p>
+                </div>
+                <button id="lightbox-delete-btn" onclick="" class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-600/90 hover:bg-red-600 text-white text-sm font-semibold transition">
+                    <i class="fa-solid fa-trash"></i> फोटो हटाएं
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-20 right-4 z-50 hidden items-center gap-2 px-4 py-3 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-xl transition-all">
+        <i class="fa-solid fa-circle-check text-green-400"></i>
+        <span id="toast-msg"></span>
+    </div>
+
+    <!-- Application JavaScript -->
+    <script>
+        // ================= DATA: LABORATORIES =================
+        const labsData = [
+            {
+                id: 'chem',
+                title: 'रसायन विज्ञान प्रयोगशाला',
+                subtitle: 'Chemistry Lab',
+                icon: 'fa-flask',
+                colorClass: 'bg-blue-100 text-royal-700',
+                desc: 'आधुनिक रासायनिक उपकरणों, अभिकर्मकों, अनुमापन (Titration) सेटअप और सुरक्षित वेंटिलेशन युक्त उच्च स्तरीय रसायन प्रयोगशाला। कक्षा 11 व 12 के विद्यार्थियों के लिए नियमित प्रायोगिक कार्य।',
+                rules: [
+                    'प्रयोगशाला में हमेशा लैब कोट (एप्रन) पहनकर ही प्रवेश करें।',
+                    'किसी भी रसायन को बिना शिक्षक के निर्देश के न छूएं, न सूंघें और न ही चखें।',
+                    'अम्ल (Acid) में पानी कभी न डालें; हमेशा पानी में धीरे-धीरे अम्ल मिलाएं।',
+                    'प्रयोग के बाद सभी कांच के उपकरणों को साफ करके निर्धारित स्थान पर रखें।'
+                ]
+            },
+            {
+                id: 'phy',
+                title: 'भौतिक विज्ञान प्रयोगशाला',
+                subtitle: 'Physics Lab',
+                icon: 'fa-bolt',
+                colorClass: 'bg-amber-100 text-amber-700',
+                desc: 'ऑप्टिकल बेंच, प्रिज्म, मीटर ब्रिज, पेंचमापी, वर्नियर कैलिपर्स और विद्युत परिपथ से जुड़े सभी आवश्यक उपकरणों से सुसज्जित प्रयोगशाला।',
+                rules: [
+                    'विद्युत परिपथ (Circuit) को चालू करने से पहले शिक्षक से जांच अवश्य करवाएं।',
+                    'नाजुक कांच के लेंस और प्रिज्म का उपयोग अत्यंत सावधानी से करें।',
+                    'किसी भी उपकरण के साथ अनावश्यक छेड़छाड़ न करें।',
+                    'प्रयोग पूर्ण होने पर विद्युत आपूर्ति बंद करना न भूलें।'
+                ]
+            },
+            {
+                id: 'bio',
+                title: 'जीव विज्ञान प्रयोगशाला',
+                subtitle: 'Biology Lab',
+                icon: 'fa-microscope',
+                colorClass: 'bg-emerald-100 text-emerald-700',
+                desc: 'संयुक्त सूक्ष्मदर्शी, स्थायी स्लाइड्स, मानव कंकाल मॉडल और वनस्पति व जंतु नमूनों (Specimens) का समृद्ध संग्रह।',
+                rules: [
+                    'सूक्ष्मदर्शी (Microscope) के लेंस को केवल लेंस पेपर से ही साफ करें।',
+                    'बायो-वेस्ट और स्लाइड्स को निर्धारित कूड़ेदान में ही डालें।',
+                    'प्रयोग के उपरांत हाथों को साबुन से अच्छी तरह धोएं।',
+                    'मॉडल्स और स्पैसीमैन जार को सुरक्षित ढंग से संभालें।'
+                ]
+            },
+            {
+                id: 'agri',
+                title: 'कृषि विज्ञान प्रयोगशाला',
+                subtitle: 'Agriculture Lab',
+                icon: 'fa-seedling',
+                colorClass: 'bg-green-100 text-green-700',
+                desc: 'मृदा परीक्षण, बीज अंकुरण, उर्वरक विश्लेषण एवं आधुनिक कृषि तकनीकों (ड्रिप सिंचाई, पॉलीहाउस जानकारी) के व्यावहारिक ज्ञान का केंद्र।',
+                rules: [
+                    'मिट्टी व उर्वरक नमूनों की जांच करते समय दस्ताने पहनें।',
+                    'कृषि यंत्रों का प्रयोग करते समय पर्याप्त दूरी व सुरक्षा बनाए रखें।',
+                    'कीटनाशक एवं रासायनिक नमूनों को सुरक्षित रूप से बंद रखें।',
+                    'प्रयोगशाला के बगीचे एवं पौधों की नियमित देखभाल करें।'
+                ]
+            },
+            {
+                id: 'robo',
+                title: 'रोबोटिक प्रयोगशाला',
+                subtitle: 'Robotics & ATL Lab',
+                icon: 'fa-robot',
+                colorClass: 'bg-purple-100 text-purple-700',
+                desc: 'नवाचार, कोडिंग, आर्डुइनो (Arduino), सेंसर, 3D मॉडलिंग और स्वचालित प्रोजेक्ट्स बनाने के लिए आधुनिक STEM व रोबोटिक्स प्रयोगशाला।',
+                rules: [
+                    'इलेक्ट्रॉनिक सेंसर और माइक्रोकंट्रोलर को स्थिर विद्युत (Static) से बचाएं।',
+                    'सोल्डरिंग आयरन का उपयोग केवल शिक्षक की देखरेख में ही करें।',
+                    'बैटरी और पावर सप्लाई के ध्रुवों (+ / -) को सही तरीके से जोड़ें।',
+                    'प्रोजेक्ट कार्य समाप्त होने पर सभी घटक किट में व्यवस्थित रखें।'
+                ]
+            }
+        ];
+
+        // ================= DATA: NOTICES =================
+        let noticesData = [
+            {
+                id: 1,
+                title: 'अर्द्धवार्षिक प्रायोगिक परीक्षा सूचना',
+                category: 'परीक्षा',
+                date: '28 दिसम्बर 2026',
+                body: 'कक्षा 11 एवं 12 के विज्ञान व कृषि संकाय के सभी विद्यार्थियों को सूचित किया जाता है कि अर्द्धवार्षिक प्रायोगिक परीक्षाएं आगामी सप्ताह से प्रारंभ होंगी। विद्यार्थी अपनी प्रायोगिक फाइल (Record) पूर्ण कर समय पर लैब में उपस्थित हों।'
+            },
+            {
+                id: 2,
+                title: 'ब्लॉक स्तरीय विज्ञान मेला 2027 पंजीकरण',
+                category: 'प्रतियोगिता',
+                date: '26 दिसम्बर 2026',
+                body: 'जो विद्यार्थी मॉडल, चार्ट, क्विज़ या सेमिनार प्रतियोगिता में भाग लेना चाहते हैं, वे अपना नाम विज्ञान क्लब प्रभारी के पास 5 जनवरी तक दर्ज करवा दें।'
+            },
+            {
+                id: 3,
+                title: 'राष्ट्रीय विज्ञान ओलम्पियाड अभ्यास सत्र',
+                category: 'सामान्य',
+                date: '22 दिसम्बर 2026',
+                body: 'ओलम्पियाड की तैयारी कर रहे छात्र-छात्राओं के लिए प्रतिदिन अंतिम कालांश में विशेष मार्गदर्शन एवं प्रश्नोत्तरी सत्र आयोजित किया जाएगा।'
+            }
+        ];
+        let currentNoticeFilter = 'सभी';
+
+        // ================= DATA: GALLERY (WITH LOCALSTORAGE PERSISTENCE) =================
+        const GALLERY_STORAGE_KEY = 'pmshri_jaitaran_gallery_v1';
+        const defaultGalleryItems = [
+            {
+                id: 101,
+                title: 'ब्लॉक स्तरीय विज्ञान मेला 2026',
+                category: 'विज्ञान मेला',
+                date: '2026-11-18',
+                caption: 'विद्यार्थियों द्वारा प्रस्तुत स्वचालित सिंचाई एवं सौर ऊर्जा मॉडल को प्रथम पुरस्कार प्राप्त हुआ।',
+                image: 'https://placehold.co/800x500/1e3a8a/ffffff?text=%E0%A4%B5%E0%A4%BF%E0%A4%9C%E0%A5%8D%E0%A4%9E%E0%A4%BE%E0%A4%A8+%E0%A4%AE%E0%A5%87%E0%A4%B2%E0%A4%BE+2026',
+                isSample: true
+            },
+            {
+                id: 102,
+                title: 'स्वतंत्रता दिवस समारोह',
+                category: 'सांस्कृतिक कार्यक्रम',
+                date: '2026-08-15',
+                caption: 'ध्वजारोहण एवं देशभक्ति से परिपूर्ण सांस्कृतिक प्रस्तुतियां और पुरस्कार वितरण।',
+                image: 'https://placehold.co/800x500/ea580c/ffffff?text=%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%A4%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%A4%E0%A4%BE+%E0%A4%A6%E0%A4%BF%E0%A4%B5%E0%A4%B8',
+                isSample: true
+            },
+            {
+                id: 103,
+                title: 'रोबोटिक्स एवं मॉडल प्रतियोगिता',
+                category: 'विज्ञान मेला',
+                date: '2026-10-05',
+                caption: 'ATL एवं रोबोटिक्स लैब में छात्रों द्वारा तैयार किए गए नवाचारी वर्किंग प्रोजेक्ट्स।',
+                image: 'https://placehold.co/800x500/0f766e/ffffff?text=%E0%A4%AE%E0%A5%89%E0%A4%A1%E0%A4%B2+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A4%E0%A4%BF%E0%A4%AF%E0%A5%8B%E0%A4%97%E0%A4%BF%E0%A4%A4%E0%A4%BE',
+                isSample: true
+            }
+        ];
+
+        function loadGalleryData() {
+            try {
+                const saved = localStorage.getItem(GALLERY_STORAGE_KEY);
+                if (saved) {
+                    return JSON.parse(saved);
+                }
+            } catch (err) {
+                console.warn('localStorage load failed:', err);
+            }
+            return [...defaultGalleryItems];
+        }
+
+        function saveGalleryData() {
+            try {
+                localStorage.setItem(GALLERY_STORAGE_KEY, JSON.stringify(galleryData));
+            } catch (err) {
+                showToast('ब्राउज़र स्टोरेज भर गया है, कृपया छोटी फोटो चुनें।');
+            }
+        }
+
+        let galleryData = loadGalleryData();
+        let currentGalleryFilter = 'सभी';
+        let selectedPhotoDataUrl = null;
+
+        // ================= DATA: QUIZ (CLASS 11-12 SCIENCE & CHEMISTRY) =================
+        const quizQuestions = [
+            {
+                question: 'शुद्ध जल (Pure Water) का pH मान सामान्यतः कितना होता है?',
+                options: ['0', '5.5', '7', '14'],
+                answer: 2,
+                explanation: 'शुद्ध जल उदासीन (Neutral) होता है, इसलिए 25°C पर इसका pH मान 7 होता है।'
+            },
+            {
+                question: 'आधुनिक आवर्त सारणी (Modern Periodic Table) किस पर आधारित है?',
+                options: ['परमाणु भार', 'परमाणु क्रमांक', 'न्यूट्रॉन संख्या', 'परमाणु आयतन'],
+                answer: 1,
+                explanation: 'हेनरी मोज़ले द्वारा दी गई आधुनिक आवर्त सारणी तत्वों के परमाणु क्रमांक (Atomic Number) के बढ़ते क्रम पर आधारित है।'
+            },
+            {
+                question: 'आवोगाद्रो संख्या (Avogadro Number) का सही मान क्या है?',
+                options: ['6.022 × 10²³', '6.626 × 10⁻³⁴', '3.0 × 10⁸', '9.8 × 10²'],
+                answer: 0,
+                explanation: 'किसी भी पदार्थ के एक मोल में कणों (परमाणुओं, अणुओं या आयनों) की संख्या 6.022 × 10²³ होती है।'
+            },
+            {
+                question: 'निम्न में से कौन-सी गैस "हंसने वाली गैस" (Laughing Gas) कहलाती है?',
+                options: ['नाइट्रोजन डाइऑक्साइड (NO₂)', 'नाइट्रस ऑक्साइड (N₂O)', 'मीथेन (CH₄)', 'कार्बन मोनोऑक्साइड (CO)'],
+                answer: 1,
+                explanation: 'नाइट्रस ऑक्साइड (N₂O) को सामान्यतः हंसने वाली गैस (Laughing Gas) कहा जाता है।'
+            },
+            {
+                question: 'विद्युत धारा (Electric Current) का SI मात्रक क्या है?',
+                options: ['वोल्ट (Volt)', 'ओम (Ohm)', 'एम्पीयर (Ampere)', 'वाट (Watt)'],
+                answer: 2,
+                explanation: 'विद्युत धारा के प्रवाह की दर का SI मात्रक एम्पीयर (A) है।'
+            }
+        ];
+
+        let quizState = {
+            currentIndex: 0,
+            score: 0,
+            answered: false,
+            selectedOption: null,
+            completed: false
+        };
+
+        // ================= NAVIGATION LOGIC =================
+        function switchTab(tabName) {
+            // Hide all sections
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+            });
+            // Show target section
+            const target = document.getElementById(`tab-${tabName}`);
+            if (target) {
+                target.classList.remove('hidden');
+                // Re-trigger animation
+                target.classList.remove('fade-in');
+                void target.offsetWidth;
+                target.classList.add('fade-in');
+            }
+
+            // Update Desktop Nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabName) {
+                    btn.className = 'nav-btn px-3 lg:px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 bg-white/20 text-white shadow-inner';
+                } else {
+                    btn.className = 'nav-btn px-3 lg:px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-royal-100 hover:bg-white/10 hover:text-white';
+                }
+            });
+
+            // Update Mobile Bottom Nav buttons
+            document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabName) {
+                    btn.className = 'mobile-nav-btn flex flex-col items-center justify-center px-2 py-1 rounded-xl text-royal-700 bg-royal-50';
+                } else {
+                    btn.className = 'mobile-nav-btn flex flex-col items-center justify-center px-2 py-1 rounded-xl text-slate-500';
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ================= RENDER LABORATORIES =================
+        function renderLabs() {
+            const container = document.getElementById('labs-container');
+            container.innerHTML = labsData.map(lab => `
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 hover:shadow-lg transition-all duration-200 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl ${lab.colorClass} flex items-center justify-center text-2xl mb-4">
+                            <i class="fa-solid ${lab.icon}"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-royal-900">${lab.title}</h3>
+                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">${lab.subtitle}</p>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-5">${lab.desc}</p>
+                    </div>
+                    <button onclick="openLabModal('${lab.id}')" class="w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-royal-50 text-royal-700 border border-slate-200 hover:border-royal-200 font-bold text-sm transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-shield-cat"></i> विवरण एवं सुरक्षा नियम
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function openLabModal(labId) {
+            const lab = labsData.find(l => l.id === labId);
+            if (!lab) return;
+            document.getElementById('modal-lab-title').textContent = lab.title;
+            document.getElementById('modal-lab-icon').innerHTML = `<i class="fa-solid ${lab.icon}"></i>`;
+            document.getElementById('modal-lab-desc').textContent = lab.desc;
+            document.getElementById('modal-lab-rules').innerHTML = lab.rules.map(r => `<li>${r}</li>`).join('');
+            
+            const modal = document.getElementById('lab-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // ================= RENDER & FILTER NOTICES =================
+        function getCategoryBadgeClass(cat) {
+            if (cat === 'परीक्षा') return 'bg-red-50 text-red-700 border border-red-200';
+            if (cat === 'प्रतियोगिता') return 'bg-saffron-50 text-saffron-700 border border-saffron-200';
+            return 'bg-blue-50 text-royal-700 border border-blue-200';
+        }
+
+        function renderNotices() {
+            const container = document.getElementById('notices-container');
+            const filtered = currentNoticeFilter === 'सभी' 
+                ? noticesData 
+                : noticesData.filter(n => n.category === currentNoticeFilter);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center py-10 text-slate-500 bg-white rounded-2xl border border-slate-100">इस श्रेणी में कोई सूचना उपलब्ध नहीं है।</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(notice => `
+                <div onclick="openViewNoticeModal(${notice.id})" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 hover:shadow-md hover:border-royal-200 transition cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${getCategoryBadgeClass(notice.category)}">${notice.category}</span>
+                            <span class="text-xs text-slate-400 font-medium"><i class="fa-regular fa-calendar mr-1"></i>${notice.date}</span>
+                        </div>
+                        <h3 class="font-bold text-slate-800 text-base mb-2 line-clamp-2">${notice.title}</h3>
+                        <p class="text-sm text-slate-600 line-clamp-2 leading-relaxed">${notice.body}</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-bold text-royal-700 flex items-center gap-1">
+                        पूरा पढ़ें <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterNotices(category) {
+            currentNoticeFilter = category;
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                if (btn.textContent.trim() === category) {
+                    btn.className = 'filter-pill px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition bg-royal-700 text-white shadow-sm';
+                } else {
+                    btn.className = 'filter-pill px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50';
+                }
+            });
+            renderNotices();
+        }
+
+        function openAddNoticeModal() {
+            const modal = document.getElementById('add-notice-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function submitNewNotice(e) {
+            e.preventDefault();
+            const title = document.getElementById('new-notice-title').value.trim();
+            const category = document.getElementById('new-notice-category').value;
+            const body = document.getElementById('new-notice-body').value.trim();
+            
+            const newNotice = {
+                id: Date.now(),
+                title,
+                category,
+                date: 'आज (अभी)',
+                body
+            };
+
+            noticesData.unshift(newNotice);
+            document.getElementById('new-notice-title').value = '';
+            document.getElementById('new-notice-body').value = '';
+            closeModal('add-notice-modal');
+            filterNotices('सभी');
+            showToast('नई सूचना सफलतापूर्वक जोड़ी गई!');
+        }
+
+        function openViewNoticeModal(id) {
+            const notice = noticesData.find(n => n.id === id);
+            if (!notice) return;
+            const badge = document.getElementById('view-notice-badge');
+            badge.textContent = notice.category;
+            badge.className = `px-3 py-1 rounded-full text-xs font-bold ${getCategoryBadgeClass(notice.category)}`;
+            document.getElementById('view-notice-date').textContent = `दिनांक: ${notice.date}`;
+            document.getElementById('view-notice-title').textContent = notice.title;
+            document.getElementById('view-notice-body').textContent = notice.body;
+
+            const modal = document.getElementById('view-notice-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // ================= GALLERY FUNCTIONS =================
+        function getGalleryBadgeClass(cat) {
+            if (cat === 'विज्ञान मेला') return 'bg-blue-50 text-royal-700 border border-blue-200';
+            if (cat === 'खेलकूद') return 'bg-green-50 text-green-700 border border-green-200';
+            if (cat === 'सांस्कृतिक कार्यक्रम') return 'bg-saffron-50 text-saffron-700 border border-saffron-200';
+            return 'bg-slate-100 text-slate-700 border border-slate-200';
+        }
+
+        function formatDisplayDate(dateStr) {
+            if (!dateStr) return 'दिनांक उपलब्ध नहीं';
+            const d = new Date(dateStr);
+            if (isNaN(d.getTime())) return dateStr;
+            return d.toLocaleDateString('hi-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+
+        function renderGallery() {
+            const container = document.getElementById('gallery-container');
+            if (!container) return;
+
+            const filtered = currentGalleryFilter === 'सभी'
+                ? galleryData
+                : galleryData.filter(item => item.category === currentGalleryFilter);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-white rounded-3xl border border-slate-100 text-slate-500">
+                        <i class="fa-regular fa-images text-4xl text-slate-300 mb-3"></i>
+                        <p class="font-semibold">इस श्रेणी में अभी कोई फोटो नहीं है।</p>
+                        <button onclick="openUploadPhotoModal()" class="mt-3 text-sm font-bold text-saffron-600 hover:underline">+ पहली फोटो अपलोड करें</button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => `
+                <div class="group bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="relative aspect-video bg-slate-100 overflow-hidden cursor-pointer" onclick="openLightbox(${item.id})">
+                        <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/800x500/e2e8f0/475569?text=Photo'">
+                        <div class="absolute top-3 left-3">
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold shadow-sm backdrop-blur-sm bg-white/90 text-royal-900">${item.category}</span>
+                        </div>
+                        <button onclick="event.stopPropagation(); deletePhoto(${item.id})" title="फोटो हटाएं" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-red-600/85 hover:bg-red-600 text-white flex items-center justify-center text-xs shadow-md opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between cursor-pointer" onclick="openLightbox(${item.id})">
+                        <div>
+                            <div class="text-xs text-slate-400 font-medium mb-1">
+                                <i class="fa-regular fa-calendar mr-1"></i>${formatDisplayDate(item.date)}
+                            </div>
+                            <h3 class="font-bold text-royal-900 text-base line-clamp-1">${item.title}</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1 line-clamp-2 leading-relaxed">${item.caption || ''}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterGallery(category) {
+            currentGalleryFilter = category;
+            document.querySelectorAll('.gallery-pill').forEach(btn => {
+                if (btn.textContent.trim() === category) {
+                    btn.className = 'gallery-pill px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition bg-royal-700 text-white shadow-sm';
+                } else {
+                    btn.className = 'gallery-pill px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50';
+                }
+            });
+            renderGallery();
+        }
+
+        function openUploadPhotoModal() {
+            selectedPhotoDataUrl = null;
+            document.getElementById('new-photo-file').value = '';
+            document.getElementById('new-photo-title').value = '';
+            document.getElementById('new-photo-caption').value = '';
+            document.getElementById('new-photo-date').value = new Date().toISOString().split('T')[0];
+            document.getElementById('upload-preview-img').classList.add('hidden');
+            document.getElementById('upload-placeholder').classList.remove('hidden');
+
+            const modal = document.getElementById('upload-photo-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function previewSelectedPhoto(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                selectedPhotoDataUrl = e.target.result;
+                const previewImg = document.getElementById('upload-preview-img');
+                previewImg.src = selectedPhotoDataUrl;
+                previewImg.classList.remove('hidden');
+                document.getElementById('upload-placeholder').classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function submitNewPhoto(e) {
+            e.preventDefault();
+            if (!selectedPhotoDataUrl) {
+                showToast('कृपया पहले कोई फोटो चुनें!');
+                return;
+            }
+
+            const title = document.getElementById('new-photo-title').value.trim();
+            const category = document.getElementById('new-photo-category').value;
+            const date = document.getElementById('new-photo-date').value || new Date().toISOString().split('T')[0];
+            const caption = document.getElementById('new-photo-caption').value.trim();
+
+            const newPhoto = {
+                id: Date.now(),
+                title,
+                category,
+                date,
+                caption,
+                image: selectedPhotoDataUrl,
+                isSample: false
+            };
+
+            galleryData.unshift(newPhoto);
+            saveGalleryData();
+            closeModal('upload-photo-modal');
+            filterGallery('सभी');
+            showToast('फोटो सफलतापूर्वक गैलरी में जुड़ गई!');
+        }
+
+        function openLightbox(id) {
+            const item = galleryData.find(g => g.id === id);
+            if (!item) return;
+
+            document.getElementById('lightbox-img').src = item.image;
+            document.getElementById('lightbox-title').textContent = item.title;
+            document.getElementById('lightbox-category').textContent = item.category;
+            document.getElementById('lightbox-date').textContent = formatDisplayDate(item.date);
+            document.getElementById('lightbox-caption').textContent = item.caption || '';
+            document.getElementById('lightbox-delete-btn').onclick = () => {
+                deletePhoto(item.id);
+                closeModal('lightbox-modal');
+            };
+
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function deletePhoto(id) {
+            galleryData = galleryData.filter(g => g.id !== id);
+            saveGalleryData();
+            renderGallery();
+            showToast('फोटो गैलरी से हटा दी गई।');
+        }
+
+        // ================= QUIZ LOGIC =================
+        function renderQuiz() {
+            const card = document.getElementById('quiz-card');
+
+            if (quizState.completed) {
+                const percentage = Math.round((quizState.score / quizQuestions.length) * 100);
+                card.innerHTML = `
+                    <div class="text-center py-6 space-y-5 fade-in">
+                        <div class="w-20 h-20 mx-auto rounded-full bg-saffron-100 text-saffron-600 flex items-center justify-center text-4xl">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-extrabold text-royal-900">क्विज़ पूर्ण हुआ!</h3>
+                            <p class="text-slate-600 mt-1">आपका प्रदर्शन बहुत अच्छा रहा</p>
+                        </div>
+                        <div class="inline-block px-8 py-4 rounded-2xl bg-royal-50 border border-royal-100">
+                            <div class="text-4xl font-extrabold text-royal-800">${quizState.score} / ${quizQuestions.length}</div>
+                            <div class="text-sm font-semibold text-royal-600 mt-1">सफलता दर: ${percentage}%</div>
+                        </div>
+                        <div>
+                            <button onclick="resetQuiz()" class="px-6 py-3 rounded-xl bg-saffron-500 hover:bg-saffron-600 text-white font-bold shadow-md transition active:scale-95">
+                                <i class="fa-solid fa-rotate-right mr-2"></i> पुनः अभ्यास करें
+                            </button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const q = quizQuestions[quizState.currentIndex];
+            const progressPct = ((quizState.currentIndex) / quizQuestions.length) * 100;
+
+            card.innerHTML = `
+                <div class="space-y-6">
+                    <!-- Progress Bar -->
+                    <div>
+                        <div class="flex justify-between text-xs font-bold text-slate-500 mb-2">
+                            <span>प्रश्न ${quizState.currentIndex + 1} / ${quizQuestions.length}</span>
+                            <span>स्कोर: ${quizState.score}</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-royal-600 to-saffron-500 transition-all duration-300" style="width: ${progressPct}%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Question -->
+                    <h3 class="text-lg sm:text-xl font-bold text-slate-800 leading-snug">
+                        ${q.question}
+                    </h3>
+
+                    <!-- Options -->
+                    <div class="space-y-3">
+                        ${q.options.map((opt, idx) => {
+                            let btnClass = 'bg-slate-50 hover:bg-royal-50 border-slate-200 text-slate-800';
+                            let iconHtml = '';
+                            if (quizState.answered) {
+                                if (idx === q.answer) {
+                                    btnClass = 'bg-green-50 border-green-500 text-green-800 font-bold';
+                                    iconHtml = '<i class="fa-solid fa-circle-check text-green-600 text-lg"></i>';
+                                } else if (idx === quizState.selectedOption) {
+                                    btnClass = 'bg-red-50 border-red-400 text-red-800';
+                                    iconHtml = '<i class="fa-solid fa-circle-xmark text-red-500 text-lg"></i>';
+                                } else {
+                                    btnClass = 'bg-slate-50 border-slate-200 text-slate-400 opacity-75';
+                                }
+                            }
+                            return `
+                                <button onclick="selectQuizOption(${idx})" ${quizState.answered ? 'disabled' : ''} 
+                                    class="w-full text-left px-4 py-3.5 rounded-2xl border-2 transition flex items-center justify-between ${btnClass}">
+                                    <span class="text-sm sm:text-base">${opt}</span>
+                                    ${iconHtml}
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <!-- Explanation -->
+                    ${quizState.answered ? `
+                        <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200 text-sm text-royal-900 fade-in">
+                            <span class="font-bold"><i class="fa-solid fa-lightbulb text-saffron-500 mr-1.5"></i>व्याख्या:</span> ${q.explanation}
+                        </div>
+                        <div class="flex justify-end">
+                            <button onclick="nextQuizQuestion()" class="px-6 py-2.5 rounded-xl bg-royal-700 hover:bg-royal-800 text-white font-bold text-sm shadow-md transition">
+                                ${quizState.currentIndex + 1 === quizQuestions.length ? 'परिणाम देखें' : 'अगला प्रश्न'} <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                            </button>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        function selectQuizOption(idx) {
+            if (quizState.answered) return;
+            quizState.answered = true;
+            quizState.selectedOption = idx;
+            if (idx === quizQuestions[quizState.currentIndex].answer) {
+                quizState.score++;
+            }
+            renderQuiz();
+        }
+
+        function nextQuizQuestion() {
+            if (quizState.currentIndex + 1 < quizQuestions.length) {
+                quizState.currentIndex++;
+                quizState.answered = false;
+                quizState.selectedOption = null;
+            } else {
+                quizState.completed = true;
+            }
+            renderQuiz();
+        }
+
+        function resetQuiz() {
+            quizState = {
+                currentIndex: 0,
+                score: 0,
+                answered: false,
+                selectedOption: null,
+                completed: false
+            };
+            renderQuiz();
+        }
+
+        // ================= UTILITIES =================
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        // Close modals on backdrop click
+        window.addEventListener('click', (e) => {
+            if (e.target.id === 'lab-modal') closeModal('lab-modal');
+            if (e.target.id === 'add-notice-modal') closeModal('add-notice-modal');
+            if (e.target.id === 'view-notice-modal') closeModal('view-notice-modal');
+            if (e.target.id === 'upload-photo-modal') closeModal('upload-photo-modal');
+            if (e.target.id === 'lightbox-modal') closeModal('lightbox-modal');
+        });
+
+        // Initialize App on Load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderLabs();
+            renderNotices();
+            renderGallery();
+            renderQuiz();
+        });
+    </script>
+</body>
+</html>
